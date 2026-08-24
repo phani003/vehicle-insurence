@@ -1,11 +1,16 @@
-
 import pandas as pd
 import streamlit as st
 import pickle
 import numpy as np
 import sklearn 
 
-
+# Define the to_df function that the pickle file needs
+def to_df(data):
+    """Convert array to dataframe"""
+    columns = ['Gender', 'Age', 'Driving_License', 'Region_Code', 
+               'Previously_Insured', 'Vehicle_Age', 'Vehicle_Damage', 
+               'Annual_Premium', 'Policy_Sales_Channel', 'Vintage']
+    return pd.DataFrame(data, columns=columns)
 
 pipe=pickle.load(open('pipe.pkl','rb'))
 df=pickle.load(open('data.pkl','rb'))
@@ -55,12 +60,6 @@ if st.button('Predict'):
     elif ped==0:
         st.title('custamer not interested')
    
-
-
-
-
-
-
 
 
 
