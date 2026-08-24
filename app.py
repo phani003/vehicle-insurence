@@ -1,14 +1,14 @@
-
 import pandas as pd
 import streamlit as st
 import pickle
-import numpy as np
-import sklearn 
 
+FEATURE_COLS = [
+    'Gender', 'Age', 'Driving_License', 'Region_Code', 'Previously_Insured',
+    'Vehicle_Age', 'Vehicle_Damage', 'Annual_Premium', 'Policy_Sales_Channel', 'Vintage'
+]
 
-
-pipe=pickle.load(open('pipe.pkl','rb'))
-df=pickle.load(open('data.pkl','rb'))
+pipe = pickle.load(open('pipe.pkl', 'rb'))
+df = pickle.load(open('data.pkl', 'rb'))
 
 
 st.title(' vehicle insurence ')
@@ -44,10 +44,12 @@ if st.button('Predict'):
         p=1
     elif pi=='no':
         p=0   
-    query=np.array([gender,age,d,region,p,va,vd,ap,psc,vn])
-    query=query.reshape(1,10)
+    query = pd.DataFrame(
+        [[gender, age, d, region, p, va, vd, ap, psc, vn]],
+        columns=FEATURE_COLS,
+    )
 
-    ped=pipe.predict(query)
+    ped = pipe.predict(query)
     
     if ped==1:
         st.title('custamer interested')
@@ -55,12 +57,6 @@ if st.button('Predict'):
     elif ped==0:
         st.title('custamer not interested')
    
-
-
-
-
-
-
 
 
 
